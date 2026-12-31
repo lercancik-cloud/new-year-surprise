@@ -3,7 +3,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>С Новым годом ❤️</title>
 
 <style>
@@ -11,9 +11,15 @@
     box-sizing: border-box;
 }
 
+html {
+    width: 100%;
+    overflow-x: hidden;
+}
+
 body {
     margin: 0;
     min-height: 100vh;
+    min-height: 100dvh;
     overflow-x: hidden;
     background: radial-gradient(circle at center, #48152d, #190812 75%);
     color: white;
@@ -23,11 +29,13 @@ body {
 
 .screen {
     min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 25px 15px;
+    padding: 30px 16px;
     position: relative;
     z-index: 2;
 }
@@ -51,10 +59,11 @@ button {
     cursor: pointer;
     box-shadow: 0 0 25px #ff4c8870;
     transition: transform .3s;
+    max-width: 100%;
 }
 
 button:hover {
-    transform: scale(1.07);
+    transform: scale(1.05);
 }
 
 /* Снег */
@@ -79,7 +88,7 @@ button:hover {
 
 #heartArea {
     position: relative;
-    width: min(96vw, 440px);
+    width: min(92vw, 440px);
     aspect-ratio: 440 / 350;
     flex-shrink: 0;
     margin: 20px auto;
@@ -88,6 +97,8 @@ button:hover {
 .heartContent {
     position: absolute;
     inset: 0;
+    width: 100%;
+    height: 100%;
     display: grid;
     grid-template-columns: repeat(22, 1fr);
     grid-template-rows: repeat(17, 1fr);
@@ -99,11 +110,12 @@ button:hover {
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: clamp(7px, 1.8vw, 11px);
+    font-size: clamp(5px, 1.8vw, 11px);
     font-weight: bold;
     white-space: nowrap;
     opacity: 0;
     animation: appear .7s forwards;
+    min-width: 0;
 }
 
 @keyframes appear {
@@ -112,6 +124,8 @@ button:hover {
     }
 }
 
+/* Поздравление */
+
 #greeting {
     opacity: 0;
     transform: translateY(15px);
@@ -119,6 +133,8 @@ button:hover {
     color: #ffb5d0;
     text-shadow: 0 0 18px #ff4c88;
 }
+
+/* Письмо */
 
 #letter {
     max-width: 650px;
@@ -152,6 +168,7 @@ button:hover {
 
 #finale {
     min-height: 100vh;
+    min-height: 100dvh;
     width: 100%;
     position: relative;
     display: flex;
@@ -235,6 +252,50 @@ button:hover {
         opacity: 0;
     }
 }
+
+/* Адаптация для телефонов */
+
+@media (max-width: 600px) {
+
+    .screen {
+        padding: 25px 12px;
+    }
+
+    #heartArea {
+        width: min(92vw, 440px);
+        margin: 20px auto;
+    }
+
+    .love {
+        font-size: clamp(4px, 1.55vw, 8px);
+    }
+
+    #letter {
+        padding: 19px 16px;
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    #letter p {
+        margin-bottom: 15px;
+    }
+
+    #greeting {
+        font-size: 27px;
+    }
+
+    #finalTitle {
+        font-size: clamp(27px, 8vw, 38px);
+    }
+
+    #finalText {
+        font-size: 16px;
+    }
+
+    #finalSignature {
+        font-size: 21px;
+    }
+}
 </style>
 </head>
 
@@ -256,28 +317,30 @@ button:hover {
 
     <div id="heartArea">
 
-        <svg width="0" height="0">
+        <svg width="0" height="0" aria-hidden="true">
             <defs>
-                <clipPath id="heartClip" clipPathUnits="userSpaceOnUse">
+                <clipPath id="heartClip" clipPathUnits="objectBoundingBox">
                     <path d="
-                    M 220 330
-                    C 190 300, 25 195, 25 105
-                    C 25 40, 105 15, 155 60
-                    C 180 80, 205 105, 220 120
-                    C 235 105, 260 80, 285 60
-                    C 335 15, 415 40, 415 105
-                    C 415 195, 250 300, 220 330
+                    M 0.5 0.943
+                    C 0.432 0.857, 0.057 0.557, 0.057 0.3
+                    C 0.057 0.114, 0.239 0.043, 0.352 0.171
+                    C 0.409 0.229, 0.466 0.3, 0.5 0.343
+                    C 0.534 0.3, 0.591 0.229, 0.648 0.171
+                    C 0.761 0.043, 0.943 0.114, 0.943 0.3
+                    C 0.943 0.557, 0.568 0.857, 0.5 0.943
                     Z"/>
                 </clipPath>
             </defs>
         </svg>
 
         <div class="heartContent" id="heartContent"></div>
+
     </div>
 
     <h1 id="greeting">С Новым годом! ❤️</h1>
 
     <div id="letter">
+
         <p>С новым годом тебя, моя любимая девочка ❤️</p>
 
         <p>Хоть этот год мы не полностью были вместе, но за это время я по-настоящему был рад рядом с тобой.</p>
@@ -295,6 +358,7 @@ button:hover {
         <p>Люблю тебя, и я беру тебя в 2027 год! Ещё раз с Новым годом!</p>
 
         <p id="letterSignature">Люблю тебя ❤️</p>
+
     </div>
 
     <button id="finalButton" class="hidden" onclick="showFinale()">
@@ -303,7 +367,7 @@ button:hover {
 
 </section>
 
-<!-- Последний сюрприз -->
+<!-- Финальный сюрприз -->
 
 <section id="finale" class="hidden">
 
@@ -331,6 +395,7 @@ button:hover {
 
 function snow() {
     const flake = document.createElement("div");
+
     flake.className = "snowflake";
     flake.textContent = "❄";
 
@@ -378,6 +443,7 @@ const colors = [
 /* Открытие открытки */
 
 function openSurprise() {
+
     document.getElementById("first").classList.add("hidden");
 
     const second = document.getElementById("second");
@@ -386,6 +452,7 @@ function openSurprise() {
     const heart = document.getElementById("heartContent");
 
     for (let i = 0; i < 374; i++) {
+
         const word = document.createElement("div");
 
         word.className = "love";
@@ -397,19 +464,27 @@ function openSurprise() {
     }
 
     setTimeout(() => {
+
         const greeting = document.getElementById("greeting");
+
         greeting.style.opacity = "1";
         greeting.style.transform = "translateY(0)";
+
     }, 11000);
 
     setTimeout(() => {
+
         const letter = document.getElementById("letter");
+
         letter.style.opacity = "1";
         letter.style.transform = "translateY(0)";
+
     }, 13000);
 
     setTimeout(() => {
+
         document.getElementById("finalButton").classList.remove("hidden");
+
     }, 14500);
 }
 
@@ -420,6 +495,7 @@ function showFinale() {
     document.getElementById("second").classList.add("hidden");
 
     const finale = document.getElementById("finale");
+
     finale.classList.remove("hidden");
 
     setTimeout(() => {
@@ -427,16 +503,22 @@ function showFinale() {
     }, 100);
 
     setTimeout(() => {
+
         document.getElementById("finalTitle").style.opacity = "1";
         document.getElementById("finalTitle").style.transform = "translateY(0)";
+
     }, 1500);
 
     setTimeout(() => {
+
         document.getElementById("finalText").style.opacity = "1";
+
     }, 3500);
 
     setTimeout(() => {
+
         document.getElementById("finalSignature").style.opacity = "1";
+
     }, 5500);
 
     setInterval(createFloatingHeart, 450);
