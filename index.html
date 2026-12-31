@@ -1,0 +1,470 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С Новым годом ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: radial-gradient(circle at center, #48152d, #190812 75%);
+    color: white;
+    font-family: Georgia, serif;
+    text-align: center;
+}
+
+.screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+    position: relative;
+    z-index: 2;
+}
+
+.hidden {
+    display: none !important;
+}
+
+h1 {
+    color: #ffb5cf;
+    text-shadow: 0 0 20px #ff4c88;
+}
+
+button {
+    border: none;
+    padding: 16px 28px;
+    border-radius: 35px;
+    background: linear-gradient(135deg, #ff6b9c, #c51e60);
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+    box-shadow: 0 0 25px #ff4c8870;
+    transition: transform .3s;
+}
+
+button:hover {
+    transform: scale(1.07);
+}
+
+/* Снег */
+
+.snowflake {
+    position: fixed;
+    top: -20px;
+    color: #fff;
+    pointer-events: none;
+    z-index: 1;
+    animation: snowFall linear forwards;
+}
+
+@keyframes snowFall {
+    to {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
+
+/* Сердце */
+
+#heartArea {
+    position: relative;
+    width: min(96vw, 440px);
+    aspect-ratio: 440 / 350;
+    flex-shrink: 0;
+    margin: 20px auto;
+}
+
+.heartContent {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(22, 1fr);
+    grid-template-rows: repeat(17, 1fr);
+    clip-path: url(#heartClip);
+    overflow: hidden;
+}
+
+.love {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: clamp(7px, 1.8vw, 11px);
+    font-weight: bold;
+    white-space: nowrap;
+    opacity: 0;
+    animation: appear .7s forwards;
+}
+
+@keyframes appear {
+    to {
+        opacity: 1;
+    }
+}
+
+#greeting {
+    opacity: 0;
+    transform: translateY(15px);
+    transition: 1.5s;
+    color: #ffb5d0;
+    text-shadow: 0 0 18px #ff4c88;
+}
+
+#letter {
+    max-width: 650px;
+    width: 100%;
+    margin: 25px auto;
+    padding: 25px;
+    border-radius: 22px;
+    background: #ffffff12;
+    border: 1px solid #ffffff20;
+    backdrop-filter: blur(12px);
+    color: #ffe4ed;
+    line-height: 1.8;
+    text-align: left;
+    opacity: 0;
+    transform: translateY(25px);
+    transition: 1.5s;
+    font-size: 16px;
+}
+
+#letter p {
+    margin-bottom: 18px;
+}
+
+#letterSignature {
+    text-align: center;
+    color: #ff9cbd;
+    font-size: 21px;
+}
+
+/* Финальный экран */
+
+#finale {
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 18px;
+    overflow: hidden;
+    background: radial-gradient(circle, #54152f, #170711 75%);
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+#finalHeart {
+    font-size: clamp(65px, 16vw, 115px);
+    color: #ff6b9d;
+    text-shadow:
+        0 0 15px #ff6b9d,
+        0 0 35px #ff347c,
+        0 0 65px #ff176b;
+    animation: heartbeat 1.8s infinite ease-in-out;
+    margin-bottom: 25px;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.12); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.08); }
+}
+
+#finalTitle {
+    max-width: 700px;
+    font-size: clamp(28px, 6vw, 48px);
+    color: #ffc0d5;
+    text-shadow: 0 0 22px #ff4c88;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 2s;
+    line-height: 1.35;
+}
+
+#finalText {
+    max-width: 500px;
+    color: #e9b8ca;
+    font-size: 18px;
+    line-height: 1.7;
+    opacity: 0;
+    transition: 2s;
+    margin-top: 15px;
+}
+
+#finalSignature {
+    margin-top: 35px;
+    font-size: 23px;
+    color: #ff9cbd;
+    opacity: 0;
+    transition: 2s;
+}
+
+.floatingHeart {
+    position: absolute;
+    bottom: -30px;
+    color: #ff7ca8;
+    font-size: 20px;
+    pointer-events: none;
+    animation: floatUp 6s linear forwards;
+    text-shadow: 0 0 12px #ff4c88;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(.6);
+        opacity: 0;
+    }
+    15% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-110vh) rotate(35deg) scale(1.3);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Первый экран -->
+
+<section id="first" class="screen">
+    <h1>У меня для тебя кое-что есть...</h1>
+    <p style="color:#eab6c9;">Я приготовил для тебя небольшой сюрприз ❤️</p>
+    <button onclick="openSurprise()">Нажми ❤️</button>
+</section>
+
+<!-- Основной экран -->
+
+<section id="second" class="screen hidden">
+
+    <h1 id="topTitle">Для тебя ❤️</h1>
+
+    <div id="heartArea">
+
+        <svg width="0" height="0">
+            <defs>
+                <clipPath id="heartClip" clipPathUnits="userSpaceOnUse">
+                    <path d="
+                    M 220 330
+                    C 190 300, 25 195, 25 105
+                    C 25 40, 105 15, 155 60
+                    C 180 80, 205 105, 220 120
+                    C 235 105, 260 80, 285 60
+                    C 335 15, 415 40, 415 105
+                    C 415 195, 250 300, 220 330
+                    Z"/>
+                </clipPath>
+            </defs>
+        </svg>
+
+        <div class="heartContent" id="heartContent"></div>
+    </div>
+
+    <h1 id="greeting">С Новым годом! ❤️</h1>
+
+    <div id="letter">
+        <p>С новым годом тебя, моя любимая девочка ❤️</p>
+
+        <p>Хоть этот год мы не полностью были вместе, но за это время я по-настоящему был рад рядом с тобой.</p>
+
+        <p>Я очень надеюсь, что в следующем году мы обязательно встретимся. Я благодарен тебе за всё. Ты меня всегда поддерживаешь, всегда уделяешь внимание, успокаиваешь меня. Спасибо тебе огромное за то, что ты рядом, хоть мы и в других городах.</p>
+
+        <p>Мне бы хотелось провести с тобой всю оставшуюся жизнь.</p>
+
+        <p>Когда я ехал в лагерь, я даже и не хотел отношений, но, блин, после того как мне постоянно говорили про тебя, я начал больше обращать внимание на тебя. В итоге я понял, что люблю тебя, но мне было очень страшно признаваться без доказательств взаимности. Я бы никогда не смог признаться, но у меня одна фраза в голове: «Эту смену проживаем один раз, похуй». И вот я и признался).</p>
+
+        <p>Я никогда не думал, что меня кто-то искренне полюбит, да даже сейчас не верится. Я очень ценю моменты в лагере, прожитые с тобой, очень хочу с тобой ещё одну смену провести 😭</p>
+
+        <p>Спасибо тебе за то, что ты появилась у меня в жизни ❤️</p>
+
+        <p>Люблю тебя, и я беру тебя в 2027 год! Ещё раз с Новым годом!</p>
+
+        <p id="letterSignature">Люблю тебя ❤️</p>
+    </div>
+
+    <button id="finalButton" class="hidden" onclick="showFinale()">
+        И ещё кое-что... ❤️
+    </button>
+
+</section>
+
+<!-- Последний сюрприз -->
+
+<section id="finale" class="hidden">
+
+    <div id="finalHeart">♥</div>
+
+    <h1 id="finalTitle">
+        И это только начало нашей истории ❤️
+    </h1>
+
+    <p id="finalText">
+        Пусть впереди нас ждёт ещё много счастливых моментов вместе.
+        Я очень хочу, чтобы следующий год подарил нам возможность
+        быть рядом друг с другом.
+    </p>
+
+    <div id="finalSignature">
+        С любовью ❤️
+    </div>
+
+</section>
+
+<script>
+
+/* Снег */
+
+function snow() {
+    const flake = document.createElement("div");
+    flake.className = "snowflake";
+    flake.textContent = "❄";
+
+    flake.style.left = Math.random() * 100 + "vw";
+    flake.style.fontSize = (8 + Math.random() * 14) + "px";
+    flake.style.opacity = Math.random() * .7 + .3;
+    flake.style.animationDuration = (5 + Math.random() * 7) + "s";
+
+    document.body.appendChild(flake);
+
+    setTimeout(() => flake.remove(), 12000);
+}
+
+setInterval(snow, 250);
+
+/* Фразы для сердца */
+
+const phrases = [
+    "Я люблю тебя",
+    "I love you",
+    "Je t'aime",
+    "Te amo",
+    "Ich liebe dich",
+    "Ti amo",
+    "愛してる",
+    "사랑해",
+    "Я тебя люблю",
+    "Люблю тебя",
+    "Eu te amo",
+    "Seni seviyorum",
+    "Kocham cię",
+    "Обичам те",
+    "I adore you",
+    "Amo-te"
+];
+
+const colors = [
+    "#ff8fb5",
+    "#ffc0d5",
+    "#ff6b9d",
+    "#ffd9e5",
+    "#f7a6c2"
+];
+
+/* Открытие открытки */
+
+function openSurprise() {
+    document.getElementById("first").classList.add("hidden");
+
+    const second = document.getElementById("second");
+    second.classList.remove("hidden");
+
+    const heart = document.getElementById("heartContent");
+
+    for (let i = 0; i < 374; i++) {
+        const word = document.createElement("div");
+
+        word.className = "love";
+        word.textContent = phrases[i % phrases.length];
+        word.style.color = colors[i % colors.length];
+        word.style.animationDelay = (i * 0.025) + "s";
+
+        heart.appendChild(word);
+    }
+
+    setTimeout(() => {
+        const greeting = document.getElementById("greeting");
+        greeting.style.opacity = "1";
+        greeting.style.transform = "translateY(0)";
+    }, 11000);
+
+    setTimeout(() => {
+        const letter = document.getElementById("letter");
+        letter.style.opacity = "1";
+        letter.style.transform = "translateY(0)";
+    }, 13000);
+
+    setTimeout(() => {
+        document.getElementById("finalButton").classList.remove("hidden");
+    }, 14500);
+}
+
+/* Финальный сюрприз */
+
+function showFinale() {
+
+    document.getElementById("second").classList.add("hidden");
+
+    const finale = document.getElementById("finale");
+    finale.classList.remove("hidden");
+
+    setTimeout(() => {
+        finale.style.opacity = "1";
+    }, 100);
+
+    setTimeout(() => {
+        document.getElementById("finalTitle").style.opacity = "1";
+        document.getElementById("finalTitle").style.transform = "translateY(0)";
+    }, 1500);
+
+    setTimeout(() => {
+        document.getElementById("finalText").style.opacity = "1";
+    }, 3500);
+
+    setTimeout(() => {
+        document.getElementById("finalSignature").style.opacity = "1";
+    }, 5500);
+
+    setInterval(createFloatingHeart, 450);
+}
+
+/* Разлетающиеся сердечки */
+
+function createFloatingHeart() {
+
+    const finale = document.getElementById("finale");
+
+    if (finale.classList.contains("hidden")) return;
+
+    const heart = document.createElement("div");
+
+    heart.className = "floatingHeart";
+    heart.textContent = Math.random() > .5 ? "♥" : "♡";
+
+    heart.style.left = Math.random() * 100 + "%";
+    heart.style.fontSize = (13 + Math.random() * 22) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 4) + "s";
+
+    finale.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 10000);
+}
+
+</script>
+
+</body>
+</html>
